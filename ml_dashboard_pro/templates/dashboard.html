@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - ML Dashboard Pro</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>ML Dashboard Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard"><i class="fas fa-chart-line me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-cogs me-1"></i>Models
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                            <li><a class="dropdown-item" href="/menu_demand">Menu Demand</a></li>
+                            <li><a class="dropdown-item" href="/customer_rating">Customer Rating</a></li>
+                            <li><a class="dropdown-item" href="/customer_churn">Customer Churn</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Content -->
+    <div class="dashboard-container">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Sidebar -->
+                <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                    <div class="position-sticky pt-3">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#overview">
+                                    <i class="fas fa-tachometer-alt me-2"></i>
+                                    Overview
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#model-performance">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    Model Performance
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#prediction-history">
+                                    <i class="fas fa-history me-2"></i>
+                                    Prediction History
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#settings">
+                                    <i class="fas fa-cog me-2"></i>
+                                    Settings
+                                </a>
+                            </li>
+                        </ul>
+                        
+                        <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+                            <span>Models</span>
+                        </h6>
+                        <ul class="nav flex-column mb-2">
+                            <li class="nav-item">
+                                <a class="nav-link" href="/menu_demand">
+                                    <i class="fas fa-utensils me-2"></i>
+                                    Menu Demand
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/customer_rating">
+                                    <i class="fas fa-star me-2"></i>
+                                    Customer Rating
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/customer_churn">
+                                    <i class="fas fa-user-minus me-2"></i>
+                                    Customer Churn
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <!-- Main Content -->
+                <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Dashboard</h1>
+                        <div class="btn-toolbar mb-2 mb-md-0">
+                            <div class="btn-group me-2">
+                                <button type="button" class="btn btn-sm btn-outline-secondary">Share</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary">Export</button>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle">
+                                <i class="fas fa-calendar me-1"></i>
+                                This week
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Overview Section -->
+                    <section id="overview">
+                        <div class="row g-3 mb-4">
+                            <!-- Card 1 -->
+                            <div class="col-md-3">
+                                <div class="card text-white bg-primary">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="card-title">Total Predictions</h6>
+                                                <h2 class="mb-0">{{ analytics.prediction_count }}</h2>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-bar fa-3x opacity-50"></i>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="text-white-50">
+                                                <i class="fas fa-arrow-up me-1"></i>12% increase
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 2 -->
+                            <div class="col-md-3">
+                                <div class="card text-white bg-success">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="card-title">Active Users</h6>
+                                                <h2 class="mb-0">{{ analytics.user_count }}</h2>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-users fa-3x opacity-50"></i>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="text-white-50">
+                                                <i class="fas fa-arrow-up me-1"></i>8% increase
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 3 -->
+                            <div class="col-md-3">
+                                <div class="card text-white bg-warning">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="card-title">Avg. Accuracy</h6>
+                                                <h2 class="mb-0">88.3%</h2>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-bullseye fa-3x opacity-50"></i>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="text-white-50">
+                                                <i class="fas fa-arrow-up me-1"></i>2.4% increase
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card 4 -->
+                            <div class="col-md-3">
+                                <div class="card text-white bg-danger">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="card-title">Response Time</h6>
+                                                <h2 class="mb-0">0.8s</h2>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-bolt fa-3x opacity-50"></i>
+                                            </div>
+                                        </div>
+                                        <div class="mt-3">
+                                            <span class="text-white-50">
+                                                <i class="fas fa-arrow-down me-1"></i>5% decrease
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Charts Section -->
+                    <section id="model-performance" class="mb-4">
+                        <h3 class="border-bottom pb-2">Model Performance</h3>
+                        <div class="row g-3">
+                            <!-- Chart 1: Daily Predictions -->
+                            <div class="col-md-8">
+                                <div class="card shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="card-title mb-0">Daily Predictions</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="dailyPredictionsChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart 2: Model Accuracy -->
+                            <div class="col-md-4">
+                                <div class="card shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="card-title mb-0">Model Accuracy</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="modelAccuracyChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart 3: Prediction Distribution -->
+                            <div class="col-md-6">
+                                <div class="card shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="card-title mb-0">Prediction Distribution</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="predictionDistributionChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Chart 4: Response Time -->
+                            <div class="col-md-6">
+                                <div class="card shadow-sm">
+                                    <div class="card-header bg-white">
+                                        <h5 class="card-title mb-0">Response Time Trend</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="responseTimeChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Prediction History Section -->
+                    <section id="prediction-history" class="mb-4">
+                        <h3 class="border-bottom pb-2">Recent Predictions</h3>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-sm">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">#</th>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Model</th>
+                                        <th scope="col">Input Parameters</th>
+                                        <th scope="col">Prediction</th>
+                                        <th scope="col">Confidence</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>2023-06-15 14:32</td>
+                                        <td>Menu Demand</td>
+                                        <td>Qty: 2, Bill: $45.50</td>
+                                        <td>Pizza, Burger</td>
+                                        <td>92%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>2023-06-15 13:47</td>
+                                        <td>Customer Rating</td>
+                                        <td>Qty: 1, Bill: $22.75</td>
+                                        <td>4 Stars</td>
+                                        <td>85%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>2023-06-15 12:15</td>
+                                        <td>Customer Churn</td>
+                                        <td>Rating: 2, Time: 45min</td>
+                                        <td>High Risk</td>
+                                        <td>78%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>2023-06-15 11:23</td>
+                                        <td>Menu Demand</td>
+                                        <td>Qty: 4, Bill: $78.25</td>
+                                        <td>Pizza, Pasta, Salad</td>
+                                        <td>89%</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>2023-06-15 10:05</td>
+                                        <td>Customer Rating</td>
+                                        <td>Qty: 2, Bill: $35.50</td>
+                                        <td>3 Stars</td>
+                                        <td>76%</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-brain me-2"></i>ML Dashboard Pro</h5>
+                    <p>Advanced machine learning solutions for restaurant analytics.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">Home</a></li>
+                        <li><a href="/dashboard" class="text-white">Dashboard</a></li>
+                        <li><a href="/about" class="text-white">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Models</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/menu_demand" class="text-white">Menu Demand</a></li>
+                        <li><a href="/customer_rating" class="text-white">Customer Rating</a></li>
+                        <li><a href="/customer_churn" class="text-white">Customer Churn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; {{ current_year }} ML Dashboard Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-github"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-linkedin"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

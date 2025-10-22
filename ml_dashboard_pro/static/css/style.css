@@ -1,0 +1,102 @@
+/* ML Dashboard Pro - Professional Styles */
+
+body {
+    padding-top: 70px;
+    background-color: #f8f9fb;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.hero-section {
+    background: linear-gradient(120deg, #0d6efd, #6610f2);
+    padding: 80px 0;
+}
+
+.hover-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.footer {
+    margin-top: 40px;
+}
+
+.stat-item {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.stat-number {
+    font-weight: 700;
+    color: #0d6efd;
+}
+
+.model-header {
+    padding: 60px 0;
+    background: linear-gradient(135deg, #0d6efd, #20c997);
+}
+
+.model-header.menu-demand-header {
+    background: linear-gradient(135deg, #0d6efd, #fca311);
+}
+
+.model-header.customer-rating-header {
+    background: linear-gradient(135deg, #fca311, #f77f00);
+}
+
+.model-header.customer-churn-header {
+    background: linear-gradient(135deg, #e63946, #457b9d);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+}
+
+.recommendation-box {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+}
+
+/* Dashboard layout */
+.dashboard-container {
+    margin-top: 20px;
+}
+
+.sidebar .nav-link.active {
+    font-weight: 600;
+    color: #0d6efd !important;
+}
+
+/* Rating Display */
+.star-rating {
+    font-size: 28px;
+}
+
+.star-rating .fa-star {
+    color: #ffc107;
+}
+
+/* Forms */
+.input-group-text {
+    min-width: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Progress bar */
+#churnProgress {
+    background-color: #dc3545;
+    font-weight: 600;
+}

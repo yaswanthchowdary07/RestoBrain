@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Demand Prediction - ML Dashboard Pro</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>ML Dashboard Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard"><i class="fas fa-chart-line me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-cogs me-1"></i>Models
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                            <li><a class="dropdown-item active" href="/menu_demand">Menu Demand</a></li>
+                            <li><a class="dropdown-item" href="/customer_rating">Customer Rating</a></li>
+                            <li><a class="dropdown-item" href="/customer_churn">Customer Churn</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="model-header menu-demand-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center text-white">
+                    <h1 class="fw-bold"><i class="fas fa-utensils me-2"></i>Menu Demand Prediction</h1>
+                    <p class="lead">Predict which menu items customers are likely to order based on order details</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Model Information -->
+            <div class="col-lg-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Model Information</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="model-info-item">
+                            <h6>Model Type</h6>
+                            <p>Decision Tree Regressor (Multi-Output)</p>
+                        </div>
+                        <div class="model-info-item">
+                            <h6>Accuracy</h6>
+                            <div class="progress mb-2">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: 92%;" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">92%</div>
+                            </div>
+                        </div>
+                        <div class="model-info-item">
+                            <h6>Features Used</h6>
+                            <ul class="list-group list-group-flush small">
+                                <li class="list-group-item">Order Quantity</li>
+                                <li class="list-group-item">Total Bill Amount</li>
+                                <li class="list-group-item">Customer Rating</li>
+                                <li class="list-group-item">Delivery Time</li>
+                                <li class="list-group-item">Payment Method</li>
+                            </ul>
+                        </div>
+                        <div class="model-info-item">
+                            <h6>Output</h6>
+                            <p>Probability scores for 10 menu items</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Prediction Form -->
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-calculator me-2"></i>Make a Prediction</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="menuDemandForm" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="quantity" class="form-label">Order Quantity</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-hashtag"></i></span>
+                                        <input type="number" class="form-control" id="quantity" name="quantity" min="1" max="10" value="2" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid quantity (1-10).
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="total_bill" class="form-label">Total Bill Amount ($)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-dollar-sign"></i></span>
+                                        <input type="number" class="form-control" id="total_bill" name="total_bill" min="5" step="0.01" value="35.50" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid bill amount.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="customer_rating" class="form-label">Customer Rating</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-star"></i></span>
+                                        <select class="form-select" id="customer_rating" name="customer_rating" required>
+                                            <option value="1">1 Star</option>
+                                            <option value="2">2 Stars</option>
+                                            <option value="3">3 Stars</option>
+                                            <option value="4" selected>4 Stars</option>
+                                            <option value="5">5 Stars</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select a rating.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="delivery_time" class="form-label">Delivery Time (min)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                        <input type="number" class="form-control" id="delivery_time" name="delivery_time" min="5" max="120" value="30" required>
+                                        <div class="invalid-feedback">
+                                            Please enter a valid delivery time (5-120 min).
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="payment_method" class="form-label">Payment Method</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                                        <select class="form-select" id="payment_method" name="payment_method" required>
+                                            <option value="Card" selected>Card</option>
+                                            <option value="Cash">Cash</option>
+                                            <option value="UPI">UPI</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select a payment method.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-grid gap-2 mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-calculator me-2"></i>Predict Menu Demand
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Prediction Results -->
+                <div id="predictionResults" class="card shadow-sm d-none">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0"><i class="fas fa-chart-pie me-2"></i>Prediction Results</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <span id="resultTimestamp">Prediction made on: </span>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="border-bottom pb-2 mb-3">Top Recommended Items</h6>
+                                <div id="topItemsList" class="list-group mb-4">
+                                    <!-- Top items will be inserted here -->
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="border-bottom pb-2 mb-3">Demand Distribution</h6>
+                                <div class="chart-container">
+                                    <canvas id="demandChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h6 class="border-bottom pb-2 mb-3">Recommendations</h6>
+                            <div class="recommendation-box">
+                                <p><i class="fas fa-lightbulb text-warning me-2"></i>Based on this prediction, consider:</p>
+                                <ul id="recommendationsList">
+                                    <li>Ensuring adequate inventory for the top predicted items</li>
+                                    <li>Preparing kitchen staff for potential orders</li>
+                                    <li>Considering bundle offers with the most likely combinations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-brain me-2"></i>ML Dashboard Pro</h5>
+                    <p>Advanced machine learning solutions for restaurant analytics.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">Home</a></li>
+                        <li><a href="/dashboard" class="text-white">Dashboard</a></li>
+                        <li><a href="/about" class="text-white">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Models</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/menu_demand" class="text-white">Menu Demand</a></li>
+                        <li><a href="/customer_rating" class="text-white">Customer Rating</a></li>
+                        <li><a href="/customer_churn" class="text-white">Customer Churn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; {{ current_year }} ML Dashboard Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-github"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-linkedin"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/menu_demand.js') }}"></script>
+</body>
+</html>

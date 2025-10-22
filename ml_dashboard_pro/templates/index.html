@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Dashboard Pro</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-brain me-2"></i>ML Dashboard Pro
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/"><i class="fas fa-home me-1"></i>Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard"><i class="fas fa-chart-line me-1"></i>Dashboard</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="modelsDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-cogs me-1"></i>Models
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="modelsDropdown">
+                            <li><a class="dropdown-item" href="/menu_demand">Menu Demand</a></li>
+                            <li><a class="dropdown-item" href="/customer_rating">Customer Rating</a></li>
+                            <li><a class="dropdown-item" href="/customer_churn">Customer Churn</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/about"><i class="fas fa-info-circle me-1"></i>About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section text-white text-center">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h1 class="display-4 fw-bold">RestoBrain</h1>
+                    <p class="lead mb-4">The “brain” of your restaurant — predictions, insights, analytics.</p>
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a href="/dashboard" class="btn btn-primary btn-lg px-4 me-sm-3">
+                            <i class="fas fa-chart-line me-2"></i>View Dashboard
+                        </a>
+                        <a href="#models" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-cogs me-2"></i>Explore Models
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Status Alert -->
+    {% if not models_loaded %}
+    <div class="container mt-4">
+        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <strong>Models not loaded!</strong> Please run <code>python export_models.py</code> first to generate the required model files.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Models Section -->
+    <section id="models" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Our Machine Learning Models</h2>
+                <p class="lead text-muted">Powerful predictive analytics to drive your business decisions</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Menu Demand Model -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-utensils me-2"></i>Menu Demand Prediction
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Predict which menu items customers are likely to order based on various factors like order size, bill amount, and more.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="model-accuracy">
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-chart-pie me-1"></i>
+                                        {{ analytics.model_accuracy.menu_demand * 100 }}% Accuracy
+                                    </span>
+                                </div>
+                                <div class="model-tech">
+                                    <span class="badge bg-light text-dark">Decision Tree</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="/menu_demand" class="btn btn-primary w-100">
+                                <i class="fas fa-arrow-right me-2"></i>Try It Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Customer Rating Model -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-star me-2"></i>Customer Rating Prediction
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Predict how customers will rate their experience based on order details, delivery time, and payment method.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="model-accuracy">
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-chart-pie me-1"></i>
+                                        {{ analytics.model_accuracy.customer_rating * 100 }}% Accuracy
+                                    </span>
+                                </div>
+                                <div class="model-tech">
+                                    <span class="badge bg-light text-dark">Decision Tree</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="/customer_rating" class="btn btn-warning w-100">
+                                <i class="fas fa-arrow-right me-2"></i>Try It Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Customer Churn Model -->
+                <div class="col-md-4">
+                    <div class="card h-100 shadow-sm hover-card">
+                        <div class="card-header bg-danger text-white">
+                            <h5 class="card-title mb-0">
+                                <i class="fas fa-user-minus me-2"></i>Customer Churn Prediction
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text">Identify customers at risk of churning and get actionable recommendations to retain them.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div class="model-accuracy">
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-chart-pie me-1"></i>
+                                        {{ analytics.model_accuracy.customer_churn * 100 }}% Accuracy
+                                    </span>
+                                </div>
+                                <div class="model-tech">
+                                    <span class="badge bg-light text-dark">Random Forest</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0">
+                            <a href="/customer_churn" class="btn btn-danger w-100">
+                                <i class="fas fa-arrow-right me-2"></i>Try It Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Key Features</h2>
+                <p class="lead text-muted">Why our ML Dashboard stands out</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="feature-box text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-bar fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="mt-3">Advanced Analytics</h5>
+                        <p class="text-muted">Gain deep insights into your restaurant's performance</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="feature-box text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="mt-3">Real-time Predictions</h5>
+                        <p class="text-muted">Get instant predictions to make timely decisions</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="feature-box text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-cog fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="mt-3">Customizable Models</h5>
+                        <p class="text-muted">Tailor models to your specific business needs</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="feature-box text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb fa-3x text-success"></i>
+                        </div>
+                        <h5 class="mt-3">Actionable Insights</h5>
+                        <p class="text-muted">Get recommendations, not just predictions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <h2 class="stat-number">{{ analytics.user_count }}</h2>
+                        <p class="stat-label">Active Users</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <h2 class="stat-number">{{ analytics.prediction_count }}</h2>
+                        <p class="stat-label">Predictions Made</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <h2 class="stat-number">3</h2>
+                        <p class="stat-label">ML Models</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-item">
+                        <h2 class="stat-number">99.9%</h2>
+                        <p class="stat-label">Uptime</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-brain me-2"></i>ML Dashboard Pro</h5>
+                    <p>Advanced machine learning solutions for restaurant analytics.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white">Home</a></li>
+                        <li><a href="/dashboard" class="text-white">Dashboard</a></li>
+                        <li><a href="/about" class="text-white">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Models</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/menu_demand" class="text-white">Menu Demand</a></li>
+                        <li><a href="/customer_rating" class="text-white">Customer Rating</a></li>
+                        <li><a href="/customer_churn" class="text-white">Customer Churn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; {{ current_year }} ML Dashboard Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-github"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-linkedin"></i></a></li>
+                        <li class="list-inline-item"><a href="#" class="text-white"><i class="fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
